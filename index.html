@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Área de membros — Degraus da Fala</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#1E1B4B; --primary-900:#312E81; --primary-soft:#EEF2FF; --primary-border:#E0E7FF;
+    --pink:#EC4899; --pink-600:#DB2777; --pink-700:#BE185D; --pink-soft:#FDF2F8;
+    --ink:#0F172A; --muted:#64748B; --body:#475569; --subtle:#94A3B8;
+    --bg:#F7F7FB; --card:#fff;
+    --grad:linear-gradient(135deg,#6B21A8 0%,#DB2777 100%);
+    --grad-text:linear-gradient(90deg,#8A4FFF 0%,#FF4FA7 100%);
+    --shadow:0 18px 45px rgba(15,23,42,.08);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Barlow',system-ui,sans-serif;background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,h5,.heading{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.02em;margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  img{max-width:100%;display:block}
+  :focus-visible{outline:3px solid rgba(236,72,153,.45);outline-offset:3px;border-radius:8px}
+
+  /* ---------- shell ---------- */
+  .app{display:flex;min-height:100vh}
+  .side{
+    width:272px;flex:0 0 272px;background:var(--primary);color:#fff;position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;padding:22px 16px 18px;overflow:auto;
+    background-image:radial-gradient(420px 300px at 100% 0%,rgba(219,39,119,.35),transparent 70%),
+                     radial-gradient(300px 240px at 0% 100%,rgba(129,140,248,.25),transparent 70%);
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:0 8px 20px}
+  .brand .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:var(--grad);font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:19px;
+    box-shadow:0 8px 20px rgba(219,39,119,.45)}
+  .brand b{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;letter-spacing:.14em;display:block}
+  .brand small{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#F9A8D4;font-weight:700}
+  .nav-label{font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:#7C7AA8;padding:14px 12px 6px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;
+    font-size:13.5px;font-weight:600;color:#C7C3E4;margin-bottom:2px;transition:.15s}
+  .nav a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .nav a[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+  .nav a .n{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:10.5px;
+    font-weight:800;background:rgba(255,255,255,.10);color:#fff;flex:0 0 auto}
+  .nav a[aria-current="page"] .n{background:var(--grad)}
+  .nav a .chk{margin-left:auto;color:#4ADE80;font-size:12px}
+  .side-foot{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.10)}
+  .side-foot a{display:block;font-size:11.5px;color:#9C98C4;padding:4px 0}
+  .side-foot a:hover{color:#fff}
+
+  main{flex:1;min-width:0}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(247,247,251,.86);backdrop-filter:blur(12px);
+    border-bottom:1px solid #E8E6F2;padding:14px 34px;display:flex;align-items:center;gap:16px}
+  .topbar h1{font-size:17px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .progress-pill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--primary-border);
+    border-radius:999px;padding:7px 14px 7px 9px;box-shadow:0 4px 14px rgba(15,23,42,.05);font-size:12px;font-weight:700}
+  .progress-pill .bar{width:78px;height:6px;border-radius:99px;background:#EDEBF6;overflow:hidden}
+  .progress-pill .bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .4s}
+  .avatar{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;display:grid;
+    place-items:center;font-weight:800;font-size:13px;flex:0 0 auto;
+    box-shadow:0 6px 16px rgba(219,39,119,.35)}
+  .view{padding:30px 34px 70px;max-width:1120px}
+
+  /* ---------- unidades ---------- */
+  .eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--pink-600);margin-bottom:10px;display:block}
+  .h2{font-size:30px;font-weight:800;line-height:1.15;color:var(--primary);margin-bottom:10px}
+  .h2 em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent}
+  .lead{font-size:15px;color:var(--muted);font-weight:600;line-height:1.55;max-width:640px}
+  .card{background:var(--card);border:1px solid var(--primary-border);border-radius:var(--radius);
+    box-shadow:var(--shadow)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    background:var(--grad);color:#fff;border-radius:999px;padding:14px 24px;
+    font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    box-shadow:0 14px 28px rgba(139,44,160,.28);transition:transform .18s}
+  .btn:hover{transform:scale(1.03)}
+  .btn.ghost{background:#fff;color:var(--primary);border:1px solid var(--primary-border);
+    box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .btn.sm{padding:10px 16px;font-size:11.5px}
+
+  /* ---------- home ---------- */
+  .hero{position:relative;overflow:hidden;border-radius:24px;padding:34px 36px;color:#fff;
+    background:linear-gradient(118deg,#1E1B4B 0%,#3B1F6E 55%,#8E2C74 100%);
+    box-shadow:0 22px 50px rgba(30,27,75,.28)}
+  .hero:after{content:"";position:absolute;inset:0;
+    background:radial-gradient(500px 300px at 88% 10%,rgba(236,72,153,.45),transparent 70%);pointer-events:none}
+  .hero .inner{position:relative;z-index:2}
+  .hero .eyebrow{color:#F9A8D4}
+  .hero h2{font-size:36px;line-height:1.1;font-weight:800;margin-bottom:12px}
+  .hero h2 em{font-style:italic;background:linear-gradient(90deg,#A78BFA,#FF6FB5);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{font-size:14.5px;color:#D5D0EE;font-weight:600;max-width:520px;line-height:1.55;margin:0 0 22px}
+  .hero .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero .note{font-size:11.5px;color:#A9A2C7;font-weight:700;letter-spacing:.06em}
+
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .stat{background:#fff;border:1px solid var(--primary-border);border-radius:16px;padding:18px 20px}
+  .stat b{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;display:block;line-height:1}
+  .stat span{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:38px 0 16px}
+  .section-head h3{font-size:19px;font-weight:800}
+
+  .mod-card{display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--primary-border);
+    border-radius:18px;padding:20px;transition:.18s;position:relative;overflow:hidden}
+  .mod-card:hover{border-color:#F9A8D4;box-shadow:0 16px 34px rgba(236,72,153,.10);transform:translateY(-2px)}
+  .mod-n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--grad);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;
+    box-shadow:0 10px 22px rgba(139,44,160,.28)}
+  .mod-card h4{font-size:16px;font-weight:800;margin-bottom:3px}
+  .mod-card p{font-size:12.5px;color:var(--muted);font-weight:600;margin:0 0 10px;line-height:1.45}
+  .mod-meta{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;color:var(--subtle);
+    text-transform:uppercase;letter-spacing:.08em}
+  .mini-bar{width:70px;height:5px;border-radius:99px;background:#EDEBF6;overflow:hidden}
+  .mini-bar i{display:block;height:100%;background:var(--grad);border-radius:99px}
+  .tag{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--pink-600);background:var(--pink-soft);border:1px solid #FBCFE8;border-radius:99px;padding:3px 9px}
+
+  /* ---------- módulo ---------- */
+  .mod-hero{background:#fff;border:1px solid var(--primary-border);border-radius:22px;padding:26px 28px;
+    display:flex;gap:18px;align-items:center;box-shadow:var(--shadow)}
+  .mod-hero .mod-n{width:58px;height:58px;font-size:19px;border-radius:17px}
+  .lesson-list{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+  .lesson{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--primary-border);
+    border-radius:14px;padding:13px 16px;transition:.15s}
+  .lesson:hover{border-color:#F9A8D4;box-shadow:0 10px 24px rgba(236,72,153,.08)}
+  .lesson .play-btn{width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    background:var(--grad);color:#fff;box-shadow:0 6px 14px rgba(139,44,160,.3)}
+  .lesson.done .play-btn{background:#ECFDF5;color:#059669;box-shadow:none}
+  .lesson h5{font-size:14px;font-weight:700;margin:0 0 2px}
+  .lesson small{font-size:11.5px;color:var(--muted);font-weight:600}
+  .lesson .dur{margin-left:auto;font-size:11px;font-weight:800;color:var(--subtle);letter-spacing:.06em}
+
+  /* ---------- player ---------- */
+  .player{position:relative;border-radius:20px;overflow:hidden;background:#12102b;aspect-ratio:16/9;
+    box-shadow:0 24px 50px rgba(30,27,75,.28)}
+  .player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .poster{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;
+    background:
+      radial-gradient(600px 400px at 80% 10%,rgba(236,72,153,.5),transparent 65%),
+      linear-gradient(120deg,#1E1B4B,#4A1D75 70%,#8E2C74)}
+  .poster:before{content:"";position:absolute;inset:0;opacity:.22;
+    background-image:radial-gradient(rgba(255,255,255,.5) .7px,transparent .8px);background-size:4px 4px}
+  .poster .pl{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(255,255,255,.94);color:#6B21A8;box-shadow:0 18px 40px rgba(0,0,0,.35);transition:.2s;z-index:2}
+  .poster:hover .pl{transform:scale(1.08)}
+  .poster .cap{position:absolute;left:22px;bottom:18px;right:22px;color:#fff;z-index:2}
+  .poster .cap b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;margin-bottom:3px}
+  .poster .cap span{font-size:12px;color:#CFC9E8;font-weight:600}
+
+  /* ---------- materiais ---------- */
+  .file{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--primary-border);
+    border-radius:16px;padding:16px 18px;transition:.15s}
+  .file:hover{border-color:#F9A8D4;box-shadow:0 12px 26px rgba(236,72,153,.08)}
+  .file .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--primary-soft);color:#6B21A8}
+  .file h5{font-size:14px;font-weight:800;margin:0 0 2px}
+  .file small{font-size:11.5px;color:var(--muted);font-weight:600}
+  .file .dl{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--pink-600);white-space:nowrap}
+
+  /* ---------- bónus ---------- */
+  .bonus-card{position:relative;background:linear-gradient(to bottom,#FDF2F8,rgba(255,241,242,.4),#fff);
+    border:2px solid #FBCFE8;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .bonus-card:hover{border-color:#F472B6;box-shadow:0 16px 34px rgba(236,72,153,.10)}
+  .bonus-card .seal{position:absolute;top:14px;right:14px;font-size:9px;font-weight:800;
+    letter-spacing:.1em;text-transform:uppercase;background:#ECFDF5;color:#047857;
+    border:1px solid #A7F3D0;border-radius:99px;padding:3px 8px}
+  .bonus-card .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--grad);color:#fff}
+  .bonus-card h5{font-size:15px;font-weight:800;margin:2px 0 0;padding-right:60px}
+  .bonus-card p{font-size:12.5px;color:var(--body);font-weight:500;line-height:1.5;margin:0;flex:1}
+  .bonus-card .price{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:6px}
+  .bonus-card .price s{color:var(--subtle)}
+  .bonus-card .price b{color:var(--pink-600);font-weight:800}
+
+  /* ---------- certificado ---------- */
+  .cert{border:10px solid #F5F3FF;border-radius:20px;padding:46px 40px;text-align:center;background:#fff;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .cert:before,.cert:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    border:2px solid #FBCFE8;opacity:.5}
+  .cert:before{top:-90px;left:-90px}
+  .cert:after{bottom:-110px;right:-80px}
+  .cert .seal{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;
+    background:var(--grad);color:#fff;box-shadow:0 12px 26px rgba(139,44,160,.3)}
+  .cert h3{font-size:26px;color:var(--primary);margin-bottom:6px}
+  .cert .name{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-style:italic;
+    background:var(--grad-text);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;margin:18px 0 6px}
+  .cert p{font-size:13px;color:var(--muted);font-weight:600;line-height:1.6}
+  .locked{opacity:.55;filter:grayscale(.4)}
+
+  /* ---------- utilidades ---------- */
+  .empty{background:#fff;border:1px dashed #D9D5EA;border-radius:16px;padding:26px;text-align:center;
+    font-size:13px;color:var(--muted);font-weight:600}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+  .hint{font-size:11.5px;color:var(--subtle);font-weight:600}
+
+  /* ---------- mobile ---------- */
+  .mobile-nav{display:none}
+  @media (max-width:960px){
+    .side{display:none}
+    .topbar{padding:12px 18px;gap:10px}
+    .progress-pill .bar{width:52px}
+    .view{padding:20px 18px 96px}
+    .hero{padding:26px 22px;border-radius:20px}
+    .hero h2{font-size:27px}
+    .h2{font-size:25px}
+    .mod-hero{padding:20px}
+    .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;
+      border-top:1px solid #E8E6F2;padding:8px 6px 10px;justify-content:space-around;
+      box-shadow:0 -8px 24px rgba(15,23,42,.07)}
+    .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;
+      font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 8px;border-radius:10px}
+    .mobile-nav a[aria-current="page"]{color:var(--pink-600);background:var(--pink-soft)}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="mark">D</div>
+      <div><b>DEGRAUS DA FALA</b><small>Área de membros</small></div>
+    </div>
+    <div class="nav-label">O método</div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <a href="mailto:apoio@degrausdafala.pt">apoio@degrausdafala.pt</a>
+      <a href="../index.html">← Voltar ao site</a>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="avatar" id="avatarBtn" title="As minhas iniciais">?</button>
+      <h1 id="pageTitle">Início</h1>
+      <div class="progress-pill" title="Aulas concluídas">
+        <span class="bar"><i id="topBar" style="width:0%"></i></span>
+        <span id="topPct">0%</span>
+      </div>
+    </header>
+    <div class="view" id="view"></div>
+  </main>
+</div>
+
+<nav class="mobile-nav" id="mobileNav"></nav>
+
+<script>
+/* ================================================================
+   CONFIGURAÇÃO
+   Troca os IDs "yt" pelos IDs reais dos teus vídeos do YouTube
+   (o pedaço depois de watch?v=). Deixa vazio para esconder o player.
+   ================================================================ */
+/* Vídeos verificados pela API do YouTube (título e canal reais).
+   Para trocar, basta substituir o ID em "yt". */
+const MODULES = [
+  { id:"m1", n:"01", title:"Conexão visual", tag:"A base de tudo",
+    desc:"Sem olhar não há fala. Aqui aprende a captar o interesse da criança antes de pedir palavras.",
+    lessons:[
+      { id:"m1a1", t:"Como ajudar o seu filho a falar — do jeito mais natural", d:"A base de tudo: seguir o interesse da criança e falar sobre o que ela está a ver.", dur:"10:46", yt:"wZnNoZz8SGY", ch:"Tempojunto" },
+      { id:"m1a2", t:"Ensinar a falar em casa: menos é mais", d:"Porque é que explicar de mais não funciona e o que dizer em vez disso.", dur:"4:18", yt:"a47Ou1qvNfo", ch:"Neurociência · Paulo Liberalesso" },
+      { id:"m1a3", t:"Estimular a linguagem do bebé de 1 a 2 anos", d:"O que fazer na rotina para abrir a janela da fala.", dur:"3:53", yt:"gzGJZDQ3XwU", ch:"Dicas da Fono · Paula Moura" },
+      { id:"m1a4", t:"Minuto da terapeuta da fala", d:"Contacto, atenção partilhada e o primeiro passo do método.", dur:"1:30", yt:"9HD1zF_gspE", ch:"Centro de Reabilitação Humana · Sofia Campos" }
+    ]},
+  { id:"m2", n:"02", title:"Atenção auditiva", tag:"Processamento sonoro",
+    desc:"Distinguir sons e processar linguagem com jogos que já cabem na rotina.",
+    lessons:[
+      { id:"m2a1", t:"O que é esperado em cada idade", d:"Marcos da fala para saber se está dentro do esperado.", dur:"3:37", yt:"2Flx8kcd7Qk", ch:"Autistólogos" },
+      { id:"m2a2", t:"Desenvolver os sons da fala do bebé", d:"Do balbucio à sílaba: exercícios para a atenção auditiva.", dur:"7:48", yt:"jvA7dfrWpK8", ch:"Fala Fono · Juliana Trentini" },
+      { id:"m2a3", t:"Criança de 2 anos que ainda não fala", d:"O que fazer quando o pediatra diz para esperar.", dur:"6:20", yt:"34XnzfevoAg", ch:"Fala Fono · Juliana Trentini" }
+    ]},
+  { id:"m3", n:"03", title:"Imitação e gestos", tag:"Ponte para a fala",
+    desc:"Se não imita, não fala. O degrau que liga o corpo à palavra.",
+    lessons:[
+      { id:"m3a1", t:"Exercícios para a dificuldade na fala", d:"Como treinar a imitação de sons e palavras em casa.", dur:"11:42", yt:"7OQB_yDyWbY", ch:"Dicas da Fono · Paula Moura" },
+      { id:"m3a2", t:"Criança que só aponta: como passar à palavra", d:"Transformar o gesto em pedido falado.", dur:"7:40", yt:"Oh3-CcSjpZM", ch:"Dicas da Fono · Paula Moura" },
+      { id:"m3a3", t:"Primeiras sílabas: o treino da fala", d:"Como passar do som solto à sílaba e à palavra.", dur:"17:45", yt:"gArX2Dxhl14", ch:"Rita Rodrigues" }
+    ]},
+  { id:"m4", n:"04", title:"Comunicação funcional", tag:"Autonomia e fala real",
+    desc:"Não basta repetir: a fala tem de servir para pedir, escolher e interagir.",
+    lessons:[
+      { id:"m4a1", t:"Como incentivar o comportamento verbal", d:"A fala como comportamento: como criar vontade de falar.", dur:"5:20", yt:"amFO52jSs5k", ch:"Mayra Gaiato" },
+      { id:"m4a2", t:"Treino de comunicação funcional", d:"Pedir, escolher e recusar com intenção.", dur:"6:45", yt:"iqVvWCXqDlU", ch:"Bianca Balbueno" },
+      { id:"m4a3", t:"6 exercícios para estimular a fala", d:"Exercícios rápidos, para fazer no chão da sala.", dur:"5:46", yt:"qlIn4880_8c", ch:"NeuroSaber" },
+      { id:"m4a4", t:"Estimular a comunicação sem pressionar", d:"O equilíbrio entre insistir e deixar a criança tentar.", dur:"4:06", yt:"Jcr8iiL6Ma8", ch:"Minuto Psicopedagógico" }
+    ]}
+];
+
+const MATERIALS = [
+  { t:"Caderno do Método (A4)", d:"O passo a passo dos 4 degraus, em linguagem simples, com plano semanal e registo.", file:"materiais/caderno-do-metodo.pdf", meta:"13 páginas · A4" },
+  { t:"Guia rápido para os pais", d:"O que fazer em cada degrau, em 10 minutos por dia.", file:"materiais/guia-rapido.pdf", meta:"4 páginas · imprimir" },
+  { t:"120 cartões de imagens", d:"Animais, comida, objetos da casa, ações e cartões para as primeiras frases.", file:"materiais/cartoes-de-imagens.pdf", meta:"120 cartões · recortar" },
+  { t:"Fichas 12–18 meses", d:"Atenção partilhada, balbucio e primeiras palavras.", file:"materiais/fichas-12-18-meses.pdf", meta:"23 páginas" },
+  { t:"Fichas 18–24 meses", d:"Vocabulário, imitação de gestos e pedidos simples.", file:"materiais/fichas-18-24-meses.pdf", meta:"23 páginas" },
+  { t:"Fichas 2–3 anos", d:"Frases de duas palavras, escolhas e intenção.", file:"materiais/fichas-2-3-anos.pdf", meta:"23 páginas" },
+  { t:"Fichas 3–4 anos", d:"Frases completas, sequências e pequenas narrativas.", file:"materiais/fichas-3-4-anos.pdf", meta:"23 páginas" },
+  { t:"Fichas 4–5 anos", d:"Narrativa, perguntas e vocabulário funcional.", file:"materiais/fichas-4-5-anos.pdf", meta:"23 páginas" }
+];
+
+const BONUS = [
+  { t:"Lista de brinquedos recomendados", d:"Brinquedos simples, por faixa etária, que estimulam a fala em vez de a substituir.", v:"27 €", file:"bonus/lista-de-brinquedos.pdf", icon:"box" },
+  { t:"30 cartões de rotina para imprimir", d:"Banho, refeições e passeios, com a frase exata a usar em cada situação.", v:"19 €", file:"bonus/cartoes-de-rotina.pdf", icon:"cards" },
+  { t:"Guia de sinais de alerta", d:"O que observar, com que idade, e quando procurar um terapeuta da fala.", v:"24 €", file:"bonus/guia-sinais-de-alerta.pdf", icon:"shield" }
+];
+
+const TOTAL_LESSONS = MODULES.reduce((a,m) => a + m.lessons.length, 0);
+const STORE_KEY = "ddf:membros:progress";
+const NAME_KEY  = "ddf:membros:nome";
+
+/* ------------------------------ estado ------------------------------ */
+let progress = {};
+try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}"); } catch(e){ progress = {}; }
+const save = () => localStorage.setItem(STORE_KEY, JSON.stringify(progress));
+const isDone = id => !!progress[id];
+const doneCount = () => Object.values(progress).filter(Boolean).length;
+const pct = () => Math.round(doneCount() / TOTAL_LESSONS * 100);
+const modPct = m => Math.round(m.lessons.filter(l => isDone(l.id)).length / m.lessons.length * 100);
+const allLessons = () => MODULES.flatMap(m => m.lessons.map(l => ({...l, mod:m.id})));
+const nextLesson = () => allLessons().find(l => !isDone(l.id)) || allLessons()[0];
+const findLesson = id => allLessons().find(l => l.id === id);
+
+/* ------------------------------ ícones ------------------------------ */
+const ICO = {
+  play:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>',
+  bigplay:'<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l12 7-12 7z"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
+  file:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  box:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>',
+  cards:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="12" height="14" rx="2"/><path d="M9 3h10a2 2 0 0 1 2 2v10"/></svg>',
+  shield:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>'
+};
+
+/* ------------------------------ router ------------------------------ */
+function parseHash(){
+  const h = (location.hash || "#/").replace(/^#\/?/, "");
+  const [page, arg] = h.split("/");
+  return { page: page || "home", arg: arg || null };
+}
+function go(hash){ location.hash = hash; }
+
+/* ------------------------------ setup ------------------------------ */
+function initials(name){
+  const n = (name || "").trim();
+  if (!n) return "?";
+  return n.split(/\s+/).map(w => w[0]).join("").slice(0,2).toUpperCase();
+}
+function updateChrome(title){
+  document.getElementById("pageTitle").textContent = title;
+  const p = pct();
+  document.getElementById("topBar").style.width = p + "%";
+  document.getElementById("topPct").textContent = p + "%";
+  const saved = localStorage.getItem(NAME_KEY) || "";
+  document.getElementById("avatarBtn").textContent = saved ? initials(saved) : "?";
+  navMarkup();
+}
+function navMarkup(){
+  const { page, arg } = parseHash();
+  const items = [
+    { key:"home", href:"#/home", label:"Início", n:"·" },
+    ...MODULES.map(m => ({ key:"mod:"+m.id, href:"#/modulo/"+m.id, label:"Módulo "+m.n+" · "+m.title, n:m.n, done: m.lessons.every(l=>isDone(l.id)) })),
+    { key:"materiais", href:"#/materiais", label:"Materiais", n:"PDF" },
+    { key:"bonus", href:"#/bonus", label:"Bónus", n:"+" },
+    { key:"certificado", href:"#/certificado", label:"Certificado", n:"★" },
+    { key:"suporte", href:"#/suporte", label:"Suporte", n:"?" }
+  ];
+  const active = page === "modulo" ? "mod:"+arg : page;
+  const html = items.map(i => {
+    const cur = i.key === active ? ' aria-current="page"' : "";
+    const chk = i.done ? ' <span class="chk">✓</span>' : "";
+    return `<a href="${i.href}"${cur}><span class="n">${i.n}</span>${i.label}${chk}</a>`;
+  }).join("");
+  document.getElementById("nav").innerHTML = html;
+  document.getElementById("mobileNav").innerHTML = [
+    {href:"#/home", label:"Início", n:"·", key:"home"},
+    {href:"#/modulo/m1", label:"Aulas", n:"▶", key:"mod:m1"},
+    {href:"#/materiais", label:"PDF", n:"≡", key:"materiais"},
+    {href:"#/bonus", label:"Bónus", n:"+", key:"bonus"},
+    {href:"#/suporte", label:"Apoio", n:"?", key:"suporte"}
+  ].map(i => `<a href="${i.href}"${active===i.key?' aria-current="page"':''}><b style="font-size:13px">${i.n}</b>${i.label}</a>`).join("");
+}
+
+/* ------------------------------ vistas ------------------------------ */
+function viewHome(){
+  const next = nextLesson();
+  const done = doneCount();
+  const p = pct();
+  return `
+    <section class="hero">
+      <div class="inner">
+        <span class="eyebrow">Bem-vinda de volta</span>
+        <h2>Dez minutos hoje valem <em>mais do que uma hora</em> ao sábado.</h2>
+        <p>Escolhe uma aula, senta-te no chão com a criança e faz a atividade. O resto é repetir amanhã.</p>
+        <div class="row">
+          <a class="btn" href="#/aula/${next.id}">${done ? "Continuar" : "Começar"} · ${next.t.slice(0,34)}${next.t.length>34?"…":""}</a>
+          <span class="note">${done} de ${TOTAL_LESSONS} aulas concluídas · ${p}%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid g3 mt24">
+      <div class="stat"><b>${TOTAL_LESSONS}</b><span>vídeo-aulas</span></div>
+      <div class="stat"><b>4</b><span>degraus do método</span></div>
+      <div class="stat"><b>${MATERIALS.length + BONUS.length}</b><span>materiais e bónus</span></div>
+    </div>
+
+    <div class="section-head"><h3>Os 4 degraus</h3><span class="hint">${p}% do método concluído</span></div>
+    <div class="grid" style="gap:12px">
+      ${MODULES.map(m => `
+        <a class="mod-card" href="#/modulo/${m.id}">
+          <span class="mod-n">${m.n}</span>
+          <div style="flex:1;min-width:0">
+            <h4>${m.title}</h4>
+            <p>${m.desc}</p>
+            <div class="mod-meta">
+              <span class="tag">${m.tag}</span>
+              <span>${m.lessons.filter(l=>isDone(l.id)).length}/${m.lessons.length}</span>
+              <span class="mini-bar"><i style="width:${modPct(m)}%"></i></span>
+            </div>
+          </div>
+        </a>`).join("")}
+    </div>
+
+    <div class="section-head"><h3>Materiais rápidos</h3><a href="#/materiais" style="font-size:12px;font-weight:800;color:var(--pink-600)">Ver todos →</a></div>
+    <div class="grid g2">
+      ${MATERIALS.slice(0,2).map(f => `
+        <a class="file" href="${f.file}" download>
+          <span class="ic">${ICO.file}</span>
+          <div><h5>${f.t}</h5><small>${f.meta}</small></div>
+          <span class="dl">Descarregar</span>
+        </a>`).join("")}
+    </div>`;
+}
+
+function viewModule(id){
+  const m = MODULES.find(x => x.id === id) || MODULES[0];
+  return `
+    <div class="mod-hero">
+      <span class="mod-n">${m.n}</span>
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px">Degrau ${m.n} · ${m.tag}</span>
+        <h2 class="h2" style="font-size:24px;margin:0 0 4px">${m.title}</h2>
+        <p class="lead" style="font-size:13.5px">${m.desc}</p>
+      </div>
+    </div>
+    <div class="lesson-list">
+      ${m.lessons.map((l,i) => `
+        <a class="lesson ${isDone(l.id)?"done":""}" href="#/aula/${l.id}">
+          <span class="play-btn">${isDone(l.id) ? ICO.check : ICO.play}</span>
+          <div><h5>${i+1}. ${l.t}</h5><small>${l.d}</small></div>
+          <span class="dur">${l.dur}</span>
+        </a>`).join("")}
+    </div>
+    <div class="row mt24">
+      <a class="btn ghost sm" href="#/home">← Início</a>
+      ${MODULES[MODULES.indexOf(m)+1] ? `<a class="btn sm" href="#/modulo/${MODULES[MODULES.indexOf(m)+1].id}">Próximo degrau →</a>` : ""}
+    </div>`;
+}
+
+function viewLesson(id){
+  const l = findLesson(id);
+  if (!l) return `<div class="empty">Aula não encontrada.</div>`;
+  const mod = MODULES.find(m => m.id === l.mod);
+  const done = isDone(l.id);
+  const idx = mod.lessons.findIndex(x => x.id === l.id);
+  const prev = mod.lessons[idx-1] || allLessons()[allLessons().indexOf(l)-1];
+  const next = mod.lessons[idx+1] || allLessons()[allLessons().indexOf(l)+1];
+  return `
+    <div class="row" style="margin-bottom:14px">
+      <span class="tag">Degrau ${mod.n} · ${mod.title}</span>
+      ${done ? `<span class="tag" style="background:#ECFDF5;color:#047857;border-color:#A7F3D0">Concluída</span>` : ""}
+    </div>
+    <div class="player" id="player">
+      <div class="poster" data-yt="${l.yt}" data-title="${l.t.replace(/"/g,'&quot;')}">
+        <span class="pl">${ICO.bigplay}</span>
+        <div class="cap"><b>${l.t}</b><span>${l.d} · ${l.dur}</span></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px;justify-content:space-between">
+      <span class="hint">Se o vídeo não carregar, abra diretamente no YouTube.</span>
+      <a class="hint" id="ytFallback" style="display:none;color:var(--pink-600);font-weight:800"
+         href="https://www.youtube.com/watch?v=${l.yt}" target="_blank" rel="noopener">Abrir no YouTube ↗</a>
+    </div>
+    <div class="grid g2 mt24" style="align-items:start">
+      <div class="card" style="padding:22px">
+        <h3 style="font-size:18px;margin-bottom:6px">${l.t}</h3>
+        <p style="font-size:13.5px;color:var(--body);line-height:1.6;margin:0 0 10px">${l.d}</p>
+        <p class="hint" style="margin:0 0 16px">
+          Vídeo de <b>${l.ch || "YouTube"}</b> ·
+          <a href="https://www.youtube.com/watch?v=${l.yt}" target="_blank" rel="noopener"
+             style="color:var(--pink-600);font-weight:800">ver no YouTube ↗</a>
+        </p>
+        <div class="row">
+          <button class="btn ${done?"ghost":""}" id="doneBtn">${done ? "✓ Concluída" : "Marcar como concluída"}</button>
+          ${next ? `<a class="btn ghost sm" href="#/aula/${next.id}">Próxima aula →</a>` : `<a class="btn ghost sm" href="#/certificado">Ver certificado →</a>`}
+        </div>
+      </div>
+      <div class="card" style="padding:22px">
+        <span class="eyebrow">Nesta aula</span>
+        <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--body);line-height:1.9">
+          <li>Assista antes de aplicar</li>
+          <li>Faça a atividade com a criança</li>
+          <li>Repita durante 7 dias</li>
+        </ul>
+        <div class="row mt16">
+          ${prev ? `<a class="btn ghost sm" href="#/aula/${prev.id}">← Anterior</a>` : ""}
+          <a class="btn ghost sm" href="#/modulo/${mod.id}">Todas as aulas</a>
+        </div>
+      </div>
+    </div>`;
+}
+
+function viewMaterials(){
+  return `
+    <span class="eyebrow">Biblioteca</span>
+    <h2 class="h2">Os seus <em>materiais</em></h2>
+    <p class="lead">Descarregue e imprima. Recomendamos guardar os ficheiros no telemóvel para consultar durante as atividades.</p>
+    <div class="grid mt24" style="gap:12px">
+      ${MATERIALS.map(f => `
+        <a class="file" href="${f.file}" download>
+          <span class="ic">${ICO.file}</span>
+          <div><h5>${f.t}</h5><small>${f.d}</small><small style="display:block;color:var(--subtle);margin-top:3px">${f.meta}</small></div>
+          <span class="dl">Descarregar</span>
+        </a>`).join("")}
+    </div>
+    <div class="card mt24" style="padding:20px">
+      <h3 style="font-size:15px;margin-bottom:6px">Como imprimir os cartões</h3>
+      <p style="font-size:13px;color:var(--body);margin:0;line-height:1.6">
+        Papel A4, 200g, sem margens. Depois de recortar, plastifique ou cole em cartolina para durarem mais tempo na mão da criança.
+      </p>
+    </div>`;
+}
+
+function viewBonus(){
+  return `
+    <span class="eyebrow">Bónus exclusivos</span>
+    <h2 class="h2">Três extras para <em>acelerar</em></h2>
+    <p class="lead">Incluídos sem custo adicional. Cada extra resolve um bloqueio concreto do dia a dia.</p>
+    <div class="grid g3 mt24">
+      ${BONUS.map(b => `
+        <div class="bonus-card">
+          <span class="seal">Incluído</span>
+          <span class="ic">${ICO[b.icon] || ICO.file}</span>
+          <h5>${b.t}</h5>
+          <p>${b.d}</p>
+          <div class="price"><s>${b.v}</s><b>Grátis</b></div>
+          <a class="btn ghost sm mt8" href="${b.file}" download>Descarregar</a>
+        </div>`).join("")}
+    </div>
+    <p class="hint mt24">Valor total dos bónus: <s>70 €</s> — incluídos no seu acesso.</p>`;
+}
+
+function viewCertificate(){
+  const name = localStorage.getItem(NAME_KEY) || "";
+  const p = pct();
+  return `
+    <span class="eyebrow">Certificado</span>
+    <h2 class="h2">O seu <em>certificado</em></h2>
+    <p class="lead">${p === 100 ? "Parabéns! Concluiu as 14 aulas. Pode descarregar o certificado abaixo." : "Conclua as 14 aulas para desbloquear o certificado."}</p>
+    <div class="${p === 100 ? "" : "locked"} mt24">
+      <div class="cert">
+        <div class="seal">${ICO.star}</div>
+        <div style="font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--pink-600)">Degraus da Fala</div>
+        <h3>Certificado de conclusão</h3>
+        <div class="name">${name || "O seu nome"}</div>
+        <p>concluiu o Método Degraus da Fala — 14 aulas, 4 degraus de estimulação da linguagem infantil.</p>
+        <p style="margin-top:14px;font-size:12px">Dra. Marta Salgueiro · Terapeuta da Fala · Cédula TF-XXXX</p>
+      </div>
+    </div>
+    <div class="row mt24">
+      <button class="btn ghost sm" id="nameBtn">${name ? "Alterar nome" : "Pôr o meu nome"}</button>
+      <button class="btn sm" id="printBtn" ${p===100?"":"disabled style=opacity:.5"}>Descarregar / imprimir</button>
+    </div>`;
+}
+
+function viewSupport(){
+  return `
+    <span class="eyebrow">Apoio ao formando</span>
+    <h2 class="h2">Estamos <em>aqui</em></h2>
+    <p class="lead">Dúvidas sobre o acesso, os materiais ou o método? Respondemos em dias úteis.</p>
+    <div class="grid g2 mt24">
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:16px;margin-bottom:6px">E-mail</h3>
+        <p style="font-size:13px;color:var(--body);margin:0 0 12px">apoio@degrausdafala.pt</p>
+        <a class="btn sm" href="mailto:apoio@degrausdafala.pt">Escrever e-mail</a>
+      </div>
+      <div class="card" style="padding:24px">
+        <h3 style="font-size:16px;margin-bottom:6px">Perguntas frequentes</h3>
+        <details style="font-size:13px;color:var(--body);margin-bottom:8px">
+          <summary style="cursor:pointer;font-weight:700">Não consigo abrir um PDF</summary>
+          <p style="margin:6px 0 0">Descarregue primeiro o ficheiro e abra no leitor do telemóvel ou do computador.</p>
+        </details>
+        <details style="font-size:13px;color:var(--body)">
+          <summary style="cursor:pointer;font-weight:700">O vídeo não carrega</summary>
+          <p style="margin:6px 0 0">Verifique a ligação à internet e recarregue a página. Se persistir, escreva-nos.</p>
+        </details>
+      </div>
+    </div>`;
+}
+
+/* ------------------------------ render ------------------------------ */
+function render(){
+  const { page, arg } = parseHash();
+  const v = document.getElementById("view");
+  let title = "Início", html = "";
+
+  if (page === "home"){ html = viewHome(); }
+  else if (page === "modulo"){ const m = MODULES.find(x=>x.id===arg); html = viewModule(arg); title = m ? "Módulo "+m.n+" · "+m.title : "Módulo"; }
+  else if (page === "aula"){ const l = findLesson(arg); html = viewLesson(arg); title = l ? l.t : "Aula"; }
+  else if (page === "materiais"){ html = viewMaterials(); title = "Materiais"; }
+  else if (page === "bonus"){ html = viewBonus(); title = "Bónus"; }
+  else if (page === "certificado"){ html = viewCertificate(); title = "Certificado"; }
+  else if (page === "suporte"){ html = viewSupport(); title = "Suporte"; }
+  else { html = viewHome(); }
+
+  v.innerHTML = html;
+  updateChrome(title);
+  bind(page, arg);
+  window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+}
+
+function bind(page, arg){
+  // player
+  const poster = document.querySelector(".poster");
+  if (poster){
+    poster.addEventListener("click", () => {
+      const id = poster.dataset.yt;
+      const player = document.getElementById("player");
+      if (!id){
+        poster.querySelector(".cap span").textContent = "Vídeo ainda não carregado — adicione o ID do YouTube.";
+        return;
+      }
+      player.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${poster.dataset.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      const fb = document.getElementById("ytFallback");
+      if (fb) fb.style.display = "block";
+    });
+  }
+  // concluir
+  const doneBtn = document.getElementById("doneBtn");
+  if (doneBtn && page === "aula"){
+    doneBtn.addEventListener("click", () => {
+      const l = findLesson(arg);
+      progress[l.id] = !progress[l.id];
+      save(); render();
+    });
+  }
+  // certificado
+  const nameBtn = document.getElementById("nameBtn");
+  if (nameBtn){
+    nameBtn.addEventListener("click", () => {
+      const n = prompt("Nome completo para o certificado:", localStorage.getItem(NAME_KEY) || "");
+      if (n !== null){ localStorage.setItem(NAME_KEY, n.trim()); render(); }
+    });
+  }
+  const printBtn = document.getElementById("printBtn");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+}
+
+document.getElementById("avatarBtn").addEventListener("click", () => {
+  const n = prompt("O seu nome:", localStorage.getItem(NAME_KEY) || "");
+  if (n !== null){ localStorage.setItem(NAME_KEY, n.trim()); render(); }
+});
+
+window.addEventListener("hashchange", render);
+if (!location.hash) location.hash = "#/home";
+render();
+</script>
+</body>
+</html>
