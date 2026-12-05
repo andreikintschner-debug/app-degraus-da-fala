@@ -211,6 +211,35 @@
   .mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
   .hint{font-size:11.5px;color:var(--subtle);font-weight:600}
 
+  /* ---------- visualizador de PDF ---------- */
+  .file-actions{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .view-btn{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
+    letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--grad);
+    border-radius:999px;padding:8px 14px;box-shadow:0 8px 18px rgba(139,44,160,.28);transition:.15s}
+  .view-btn:hover{transform:scale(1.04)}
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;
+    padding:20px;background:rgba(15,23,42,.72);backdrop-filter:blur(5px)}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;width:min(1080px,100%);height:min(90vh,100%);border-radius:18px;
+    display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+  .modal-head{display:flex;align-items:center;gap:10px;padding:12px 16px;
+    border-bottom:1px solid var(--primary-border);background:#fff}
+  .modal-head h4{flex:1;font-size:14px;font-weight:800;min-width:0;overflow:hidden;
+    text-overflow:ellipsis;white-space:nowrap}
+  .modal-actions{display:flex;gap:8px;align-items:center}
+  .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    border:1px solid var(--primary-border);color:var(--muted);font-size:16px;font-weight:800}
+  .icon-btn:hover{background:var(--primary-soft);color:var(--primary)}
+  .modal-body{flex:1;background:#eef2f7;position:relative;min-height:0}
+  .modal-body iframe{width:100%;height:100%;border:0;display:block}
+  .modal-foot{display:flex;gap:10px;justify-content:space-between;align-items:center;
+    padding:10px 16px;border-top:1px solid var(--primary-border);background:#fff;flex-wrap:wrap}
+  @media (max-width:640px){
+    .modal{padding:0}
+    .modal-box{height:100%;border-radius:0;width:100%}
+    .file-actions{width:100%;margin-left:0}
+  }
+
   /* ---------- mobile ---------- */
   .mobile-nav{display:none}
   @media (max-width:960px){
@@ -261,6 +290,24 @@
 </div>
 
 <nav class="mobile-nav" id="mobileNav"></nav>
+
+<div class="modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h4 id="pdfTitle">Documento</h4>
+      <div class="modal-actions">
+        <a class="icon-btn" data-open target="_blank" rel="noopener" title="Abrir em nova aba">↗</a>
+        <a class="icon-btn" data-dl download title="Descarregar">⤓</a>
+        <button class="icon-btn" data-close title="Fechar (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="modal-body"><iframe title="Visualizador de PDF"></iframe></div>
+    <div class="modal-foot">
+      <span class="hint">A ler dentro da área de membros — o download é opcional.</span>
+      <span class="hint">Se não abrir no telemóvel, toca em ↗.</span>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ================================================================
@@ -531,14 +578,17 @@ function viewMaterials(){
   return `
     <span class="eyebrow">Biblioteca</span>
     <h2 class="h2">Os seus <em>materiais</em></h2>
-    <p class="lead">Descarregue e imprima. Recomendamos guardar os ficheiros no telemóvel para consultar durante as atividades.</p>
+    <p class="lead">Pode ler tudo aqui mesmo, sem descarregar. Se quiser imprimir, use o botão Descarregar.</p>
     <div class="grid mt24" style="gap:12px">
       ${MATERIALS.map(f => `
-        <a class="file" href="${f.file}" download>
+        <div class="file">
           <span class="ic">${ICO.file}</span>
-          <div><h5>${f.t}</h5><small>${f.d}</small><small style="display:block;color:var(--subtle);margin-top:3px">${f.meta}</small></div>
-          <span class="dl">Descarregar</span>
-        </a>`).join("")}
+          <div style="min-width:0;flex:1"><h5>${f.t}</h5><small>${f.d}</small><small style="display:block;color:var(--subtle);margin-top:3px">${f.meta}</small></div>
+          <div class="file-actions">
+            <button class="view-btn" data-view="${f.file}" data-title="${f.t}">Ver</button>
+            <a class="dl" href="${f.file}" download>Descarregar</a>
+          </div>
+        </div>`).join("")}
     </div>
     <div class="card mt24" style="padding:20px">
       <h3 style="font-size:15px;margin-bottom:6px">Como imprimir os cartões</h3>
@@ -561,7 +611,10 @@ function viewBonus(){
           <h5>${b.t}</h5>
           <p>${b.d}</p>
           <div class="price"><s>${b.v}</s><b>Grátis</b></div>
-          <a class="btn ghost sm mt8" href="${b.file}" download>Descarregar</a>
+          <div class="file-actions" style="margin:8px 0 0;justify-content:flex-start">
+            <button class="view-btn" data-view="${b.file}" data-title="${b.t}">Ver</button>
+            <a class="dl" href="${b.file}" download>Descarregar</a>
+          </div>
         </div>`).join("")}
     </div>
     <p class="hint mt24">Valor total dos bónus: <s>70 €</s> — incluídos no seu acesso.</p>`;
@@ -672,6 +725,32 @@ function bind(page, arg){
   const printBtn = document.getElementById("printBtn");
   if (printBtn) printBtn.addEventListener("click", () => window.print());
 }
+
+/* ---------- visualizador de PDF ---------- */
+function openPdf(file, title){
+  const m = document.getElementById("pdfModal");
+  m.querySelector("#pdfTitle").textContent = title || "Documento";
+  m.querySelector("iframe").src = file + "#toolbar=1&navpanes=0&view=FitH";
+  m.querySelector("[data-open]").href = file;
+  m.querySelector("[data-dl]").href = file;
+  m.classList.add("open");
+  document.body.style.overflow = "hidden";
+  m.querySelector("[data-close]").focus();
+}
+function closePdf(){
+  const m = document.getElementById("pdfModal");
+  if (!m.classList.contains("open")) return;
+  m.classList.remove("open");
+  m.querySelector("iframe").src = "about:blank";
+  document.body.style.overflow = "";
+}
+document.addEventListener("click", e => {
+  const v = e.target.closest && e.target.closest("[data-view]");
+  if (v){ openPdf(v.dataset.view, v.dataset.title); return; }
+  if (e.target.closest && e.target.closest("[data-close]")){ closePdf(); return; }
+  if (e.target.id === "pdfModal") closePdf();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePdf(); });
 
 document.getElementById("avatarBtn").addEventListener("click", () => {
   const n = prompt("O seu nome:", localStorage.getItem(NAME_KEY) || "");
