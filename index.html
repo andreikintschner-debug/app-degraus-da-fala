@@ -163,7 +163,7 @@
   .poster .cap span{font-size:12px;color:#CFC9E8;font-weight:600}
 
   /* ---------- materiais ---------- */
-  .file{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--primary-border);
+  .file{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--primary-border);
     border-radius:16px;padding:16px 18px;transition:.15s}
   .file:hover{border-color:#F9A8D4;box-shadow:0 12px 26px rgba(236,72,153,.08)}
   .file .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
@@ -237,7 +237,11 @@
   @media (max-width:640px){
     .modal{padding:0}
     .modal-box{height:100%;border-radius:0;width:100%}
-    .file-actions{width:100%;margin-left:0}
+    .file{flex-wrap:wrap;align-items:flex-start;gap:12px}
+    .file > div:not(.file-actions){flex:1 1 auto;width:calc(100% - 56px)}
+    .file-actions{width:100%;margin:10px 0 0;justify-content:flex-start}
+    .file-actions .view-btn,.file-actions .dl{flex:0 0 auto}
+    .bonus-card .file-actions{width:100%}
   }
 
   /* ---------- mobile ---------- */
@@ -583,7 +587,7 @@ function viewMaterials(){
       ${MATERIALS.map(f => `
         <div class="file">
           <span class="ic">${ICO.file}</span>
-          <div style="min-width:0;flex:1"><h5>${f.t}</h5><small>${f.d}</small><small style="display:block;color:var(--subtle);margin-top:3px">${f.meta}</small></div>
+          <div style="min-width:0;flex:1 1 200px"><h5>${f.t}</h5><small>${f.d}</small><small style="display:block;color:var(--subtle);margin-top:3px">${f.meta}</small></div>
           <div class="file-actions">
             <button class="view-btn" data-view="${f.file}" data-title="${f.t}">Ver</button>
             <a class="dl" href="${f.file}" download>Descarregar</a>
