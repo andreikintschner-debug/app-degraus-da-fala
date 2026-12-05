@@ -357,6 +357,23 @@
   .rd-canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
   .rd-hint{text-align:center;font-size:11px;font-weight:700;color:#7A7A8A;margin:10px 0 0}
 
+  .rd-quase{position:absolute;top:2px;right:-6px;background:#FF3D00;color:#120A00;font-weight:900;
+    font-size:10px;letter-spacing:.12em;padding:4px 10px;border-radius:99px;transform:rotate(6deg);
+    display:none;z-index:6;animation:rd-blink .45s steps(1,end) infinite}
+  .rd-quase.on{display:block}
+
+  .rd-derrota{padding:10px 20px 0;text-align:center}
+  .rd-derrota .k{font-size:10px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:#FF9500}
+  .rd-derrota .p{font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#6E6E7E;margin:4px 0 2px}
+  .rd-derrota .t{font-size:15.5px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:10px}
+  .rd-derrota .s{font-size:12px;font-weight:600;color:#B9B9C6;line-height:1.55;margin:0 4px 16px;
+    background:#17171C;border:1px solid #2A2A33;border-radius:14px;padding:12px}
+  .rd-derrota .b{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;
+    background:linear-gradient(135deg,#FFB000,#FF3D00);color:#120A00;border-radius:999px;padding:15px;
+    font-size:13px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    box-shadow:0 14px 30px rgba(255,90,0,.45);animation:rd-pump 1.4s ease-in-out infinite}
+  .rd-derrota .m{font-size:10px;font-weight:700;color:#6E6E7E;margin-top:10px}
+
   /* ---------- quiz ---------- */
   .rd-quiz{padding:4px 20px 0}
   .rd-qstep{font-size:9.5px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#FF9500;text-align:center}
@@ -1005,6 +1022,7 @@ render();
     contadorReal: null,            // número real; se null usa contadorFalso
     contadorFalso: 214,
     restam: 7,
+    duplaChance: true,             // 1.º dia: primeiro giro no pior prémio, 2.ª chance no máximo
     dias: [
       { mecanica:"roleta", premio:30, premios:[9,12,15,18,21,24,27,30],
         produto:{ nome:"Pack 300 fichas extra (2–4 anos)", descricao:"Mais 300 atividades por idade para nunca ficar sem ideias.", itens:["300 fichas em PDF","Organizadas por objetivo","Imprimir e reutilizar"] },
@@ -1040,7 +1058,13 @@ render();
       reservado:"Reservado por {tempo}",
       social:"{n} pessoas já desbloquearam hoje",
       dismiss:"Agora não, obrigada",
-      pular:"agora não, obrigada"
+      pular:"agora não, obrigada",
+      derrotaK:"Foi por pouco…",
+      derrotaT:"Só {p}%. É o prémio mais baixo do dia.",
+      derrotaS:"Você é nova aqui e o sorteio foi injusto com você. Liberei uma segunda chance — só para o primeiro brinde.",
+      derrotaB:"🎯 Usar a minha 2.ª chance",
+      derrotaM:"Uma vez só. Se cair no máximo, é seu.",
+      quase:"QUASE!"
     }
   };
 
@@ -1094,6 +1118,8 @@ render();
   /* ---------- estado ---------- */
   const overlay = $("rdOverlay");
   let bloqueado = false;
+  let faseRoleta = 1;
+  const dupla = CONFIG.duplaChance && diaIdx === 0 && DIA.mecanica === "roleta";
 
   function abrir(){
     const s = store.ler();
@@ -1101,6 +1127,7 @@ render();
       resultado(s.premio, s.ts, true);
     } else {
       bloqueado = false;
+      faseRoleta = 1;
       $("rdGame").style.display = "";
       $("rdStateWin").style.display = "none";
       renderJogo();
@@ -1152,25 +1179,70 @@ render();
     g.innerHTML = `
       <div class="rd-wheelbox">
         <div class="rd-pointer"></div>
+        <div class="rd-quase" id="rdQuase">${T.quase}</div>
         <svg class="rd-wheel" id="rdWheel" viewBox="0 0 340 340">${out}</svg>
-        <button class="rd-hub" id="rdHub"><b>GIRAR</b><small>1x por dia</small></button>
+        <button class="rd-hub" id="rdHub"><b>GIRAR</b><small>${dupla && faseRoleta === 2 ? "2.ª chance" : "1x por dia"}</small></button>
       </div>
       ${pularHTML()}`;
     bindSkip();
 
+    const w = $("rdWheel");
     let rot = 0, girando = false;
+    const girarPara = (alvoGraus, ms, cb) => {
+      const delta = ((alvoGraus - rot) % 360 + 360) % 360 + 360*5;
+      rot += delta;
+      w.style.transition = "transform " + ms + "ms cubic-bezier(.15,.72,.06,1)";
+      w.style.transform = "rotate(" + rot + "deg)";
+      setTimeout(cb, ms + 50);
+    };
+    const centro = i => -(i*STEP + STEP/2);
+
     $("rdHub").onclick = () => {
       if (girando) return;
       girando = true;
       $("rdHub").classList.add("is-spinning");
-      const jitter = (Math.random()*(STEP*0.5)) - (STEP*0.25);
-      const alvo = -((N-1)*STEP + STEP/2) + jitter;
-      const delta = ((alvo - rot) % 360 + 360) % 360 + 360*5;
-      rot += delta;
-      const w = $("rdWheel");
-      w.style.transition = "transform 4s cubic-bezier(.15,.72,.06,1)";
-      w.style.transform = "rotate(" + rot + "deg)";
-      setTimeout(() => ganhar(), 4050);
+      const jit = () => (Math.random()*(STEP*0.4)) - (STEP*0.2);
+
+      if (dupla && faseRoleta === 1){
+        girarPara(centro(0) + jit(), 3800, () => { girando = false; derrota(); });
+        return;
+      }
+      if (dupla){
+        /* 2.ª chance: trava a rasar o máximo e depois desliza para dentro */
+        const beira = -(N-1)*STEP + 4 + (Math.random()*3 - 1.5);
+        girarPara(beira, 3800, () => {
+          $("rdQuase").classList.add("on");
+          setTimeout(() => {
+            w.style.transition = "transform 1.15s cubic-bezier(.25,.8,.3,1)";
+            rot += (STEP/2 + 5);
+            w.style.transform = "rotate(" + rot + "deg)";
+            setTimeout(() => { $("rdQuase").classList.remove("on"); ganhar(); }, 1250);
+          }, 950);
+        });
+        return;
+      }
+      girarPara(centro(N-1) + jit(), 4000, () => ganhar());
+    };
+  }
+
+  function derrota(){
+    const g = $("rdGame");
+    g.innerHTML = `
+      <div class="rd-derrota">
+        <div class="k">${T.derrotaK}</div>
+        <div class="p">${DIA.premios[0]}%</div>
+        <div class="t">${T.derrotaT.replace("{p}", DIA.premios[0])}</div>
+        <div class="s">${T.derrotaS}</div>
+        <button class="b" id="rdChance">${T.derrotaB}</button>
+        <div class="m">${T.derrotaM}</div>
+      </div>
+      <p class="rd-foot">${T.rodape.replace("{min}", CONFIG.minutosReserva)}</p>
+      <button class="rd-skip" data-skip>${T.pular}</button>`;
+    bindSkip();
+    faseRoleta = 2;
+    $("rdChance").onclick = () => {
+      renderRoleta(g);
+      setTimeout(() => $("rdHub").click(), 320);
     };
   }
 
@@ -1394,6 +1466,7 @@ render();
   $("rdAgain").onclick = () => {
     localStorage.removeItem(KEY);
     bloqueado = false;
+    faseRoleta = 1;
     $("rdStateWin").style.display = "none";
     $("rdGame").style.display = "";
     renderJogo();
