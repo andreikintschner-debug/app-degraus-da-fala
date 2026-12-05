@@ -262,6 +262,116 @@
       font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 8px;border-radius:10px}
     .mobile-nav a[aria-current="page"]{color:var(--pink-600);background:var(--pink-soft)}
   }
+  /* ================= ROLETA DO BRINDE (app) ================= */
+  #rd-root{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+  #rd-root *{box-sizing:border-box}
+  #rd-root button{font:inherit;cursor:pointer}
+
+  .rd-teaser{position:fixed;right:16px;bottom:16px;z-index:150;width:min(330px,calc(100vw - 32px));
+    background:#2E1065;border:1px solid rgba(236,72,153,.45);border-radius:20px;padding:13px;
+    box-shadow:0 22px 50px rgba(46,16,101,.45);opacity:0;transform:translateY(calc(100% + 24px));
+    transition:transform .55s cubic-bezier(.16,.84,.3,1),opacity .35s}
+  .rd-teaser.is-in{opacity:1;transform:translateY(0)}
+  .rd-teaser .rd-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(236,72,153,.18);
+    color:#F9A8D4;border:1px solid rgba(236,72,153,.35);border-radius:99px;padding:3px 9px;
+    font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+  .rd-teaser-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .rd-gift{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#EC4899,#7C3AED);
+    display:grid;place-items:center;font-size:20px;flex:0 0 auto;box-shadow:0 8px 18px rgba(236,72,153,.45)}
+  .rd-teaser h3{margin:0;font-size:14.5px;font-weight:800;color:#fff;letter-spacing:-.01em}
+  .rd-teaser p{margin:2px 0 0;font-size:11px;font-weight:600;color:#C7C3E4}
+  .rd-teaser-x{position:absolute;top:7px;right:7px;width:24px;height:24px;border-radius:50%;border:0;
+    background:rgba(255,255,255,.12);color:#C7C3E4;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .rd-teaser-x:hover{background:rgba(255,255,255,.22);color:#fff}
+  .rd-gold{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;
+    background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#3B1E00;border:0;border-radius:999px;
+    padding:12px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+    box-shadow:0 12px 26px rgba(245,158,11,.45);transition:transform .18s;position:relative;overflow:hidden}
+  .rd-gold:hover{transform:scale(1.03)}
+  .rd-gold:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+    animation:rd-shine 2.6s ease-in-out infinite}
+  @keyframes rd-shine{0%{left:-60%}55%,100%{left:130%}}
+
+  .rd-overlay{position:fixed;inset:0;z-index:900;display:none;align-items:center;justify-content:center;
+    padding:14px;background:rgba(15,23,42,.62);backdrop-filter:blur(6px)}
+  .rd-overlay.is-open{display:flex}
+  .rd-modal{position:relative;width:min(420px,92vw);max-height:94dvh;overflow:auto;background:#fff;
+    border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.42);animation:rd-in .28s cubic-bezier(.2,.8,.3,1)}
+  @keyframes rd-in{from{opacity:0;transform:scale(.95) translateY(8px)}to{opacity:1;transform:none}}
+  .rd-x{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;
+    background:#F1F5F9;color:#64748B;font-size:15px;font-weight:800;display:grid;place-items:center;z-index:5}
+  .rd-x:hover{background:#E2E8F0}
+  .rd-head{padding:24px 22px 14px;text-align:center}
+  .rd-badge2{display:inline-flex;align-items:center;gap:6px;background:#FCE7F3;color:#DB2777;
+    border-radius:99px;padding:5px 12px;font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+  .rd-title{margin:12px 0 6px;font-size:24px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:#1E1B4B}
+  .rd-title em{font-style:normal;color:#EC4899}
+  .rd-sub{margin:0;font-size:12px;line-height:1.5;color:#64748B;font-weight:500;padding:0 6px}
+
+  .rd-wheelbox{position:relative;width:min(300px,80vw);margin:6px auto 0}
+  .rd-pointer{position:absolute;top:-4px;left:50%;transform:translateX(-50%);width:0;height:0;
+    border-left:11px solid transparent;border-right:11px solid transparent;border-top:20px solid #1E1B4B;
+    filter:drop-shadow(0 3px 3px rgba(0,0,0,.25));z-index:4}
+  .rd-wheel{width:100%;height:auto;display:block;will-change:transform}
+  .rd-hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88px;height:88px;
+    border-radius:50%;background:#fff;border:0;display:grid;place-items:center;
+    box-shadow:0 8px 20px rgba(0,0,0,.22);z-index:3;transition:transform .15s}
+  .rd-hub:hover{transform:translate(-50%,-50%) scale(1.04)}
+  .rd-hub b{display:block;font-size:12.5px;font-weight:900;letter-spacing:.06em;color:#DB2777}
+  .rd-hub small{display:block;font-size:8.5px;font-weight:700;color:#94A3B8;letter-spacing:.06em}
+  .rd-hub.is-spinning b{color:#94A3B8}
+  .rd-foot{margin:14px 0 20px;text-align:center;font-size:10.5px;font-weight:600;color:#94A3B8;padding:0 22px}
+
+  .rd-win{margin:2px 18px 0;border-radius:20px;padding:18px 16px;text-align:center;color:#fff;
+    background:linear-gradient(150deg,#4C1D95 0%,#7C3AED 45%,#DB2777 100%);
+    box-shadow:0 16px 34px rgba(124,58,237,.35)}
+  .rd-win .k{font-size:9.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#FBCFE8}
+  .rd-win .n{font-size:62px;line-height:.98;font-weight:800;letter-spacing:-.04em;margin:2px 0 0}
+  .rd-win .d{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+  .rd-win .t{font-size:11px;font-weight:500;color:#F5D0FE;margin-top:8px;line-height:1.45}
+  .rd-body{padding:14px 18px 20px}
+  .rd-prod{display:flex;gap:12px;align-items:flex-start;background:#FDF2F8;border:1px solid #FBCFE8;
+    border-radius:16px;padding:12px}
+  .rd-prod .ic{width:42px;height:42px;border-radius:11px;background:#FCE7F3;display:grid;place-items:center;
+    font-size:19px;flex:0 0 auto}
+  .rd-prod b{display:block;font-size:13.5px;font-weight:800;line-height:1.25;margin-bottom:3px}
+  .rd-prod span{font-size:11.5px;color:#64748B;font-weight:500;line-height:1.4}
+  .rd-items{margin:10px 0 0;padding:12px 14px;border:1px solid #E2E8F0;border-radius:14px;background:#fff}
+  .rd-items li{list-style:none;display:flex;gap:8px;align-items:flex-start;font-size:12px;
+    font-weight:600;color:#334155;padding:3px 0;line-height:1.4}
+  .rd-items li:before{content:"✓";color:#059669;font-weight:900;flex:0 0 auto}
+  .rd-price{display:flex;align-items:baseline;gap:10px;justify-content:center;margin:14px 0 4px;flex-wrap:wrap}
+  .rd-price s{color:#94A3B8;font-size:14px;font-weight:700}
+  .rd-price b{font-size:32px;font-weight:800;color:#DB2777;letter-spacing:-.03em}
+  .rd-reserve-wrap{text-align:center;margin-bottom:12px}
+  .rd-reserve{text-align:center;font-size:11px;font-weight:700;color:#B45309;background:#FFFBEB;
+    border:1px solid #FDE68A;border-radius:99px;padding:5px 12px;display:inline-block}
+  .rd-cta{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;
+    background:linear-gradient(135deg,#EC4899 0%,#7C3AED 100%);color:#fff;border-radius:999px;padding:17px 16px;
+    font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
+    box-shadow:0 16px 30px rgba(219,39,119,.35);transition:transform .18s;animation:rd-breathe 2.4s ease-in-out infinite}
+  .rd-cta:hover{transform:scale(1.03)}
+  @keyframes rd-breathe{0%,100%{box-shadow:0 16px 30px rgba(219,39,119,.35)}
+    50%{box-shadow:0 16px 42px rgba(124,58,237,.55)}}
+  .rd-cta[aria-disabled="true"]{background:#E2E8F0;color:#94A3B8;box-shadow:none;animation:none;
+    pointer-events:none;text-transform:none;letter-spacing:0}
+  .rd-social{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px}
+  .rd-avs{display:flex}
+  .rd-avs i{width:20px;height:20px;border-radius:50%;border:2px solid #fff;margin-left:-6px;
+    background:linear-gradient(135deg,#EC4899,#7C3AED)}
+  .rd-avs i:first-child{margin-left:0}
+  .rd-social span{font-size:10.5px;font-weight:700;color:#64748B}
+  .rd-footer{text-align:center;font-size:10px;font-weight:600;color:#94A3B8;margin-top:10px}
+  .rd-dismiss{display:block;margin:12px auto 0;background:none;border:0;color:#94A3B8;font-size:11px;
+    font-weight:600;text-decoration:underline}
+  #rd-root :focus-visible{outline:3px solid #F472B6;outline-offset:3px;border-radius:8px}
+  .rd-confetti{position:fixed;inset:0;pointer-events:none;z-index:1000}
+  @media (max-width:960px){ .rd-teaser{bottom:88px;right:12px} }
+  @media (max-width:400px){
+    .rd-title{font-size:21px} .rd-win .n{font-size:54px}
+    .rd-teaser{width:calc(100vw - 24px);right:12px}
+  }
 </style>
 </head>
 <body>
@@ -309,6 +419,70 @@
     <div class="modal-foot">
       <span class="hint">A ler dentro da área de membros — o download é opcional.</span>
       <span class="hint">Se não abrir no telemóvel, toca em ↗.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ROLETA DO BRINDE ================= -->
+<div id="rd-root">
+  <div class="rd-teaser" id="rdTeaser" role="complementary" aria-label="Roleta do brinde">
+    <button class="rd-teaser-x" id="rdTeaserX" aria-label="Esconder">✕</button>
+    <span class="rd-badge">🎁 1 BRINDE POR DIA</span>
+    <div class="rd-teaser-row">
+      <div class="rd-gift" aria-hidden="true">🎁</div>
+      <div>
+        <h3 id="rdTeaserTitle">Roleta do brinde</h3>
+        <p id="rdTeaserSub">Gire e leve a oferta de hoje</p>
+      </div>
+    </div>
+    <button class="rd-gold" id="rdTeaserBtn">⚡ Girar agora</button>
+  </div>
+
+  <div class="rd-overlay" id="rdOverlay">
+    <div class="rd-modal" role="dialog" aria-modal="true" aria-labelledby="rdTitle">
+      <button class="rd-x" id="rdClose" aria-label="Fechar">✕</button>
+
+      <div class="rd-head">
+        <span class="rd-badge2">🔒 SÓ HOJE</span>
+        <h2 class="rd-title" id="rdTitle"></h2>
+        <p class="rd-sub" id="rdSub"></p>
+      </div>
+
+      <div id="rdStateWheel">
+        <div class="rd-wheelbox">
+          <div class="rd-pointer"></div>
+          <svg class="rd-wheel" id="rdWheel" viewBox="0 0 340 340" role="img" aria-label="Roleta de descontos"></svg>
+          <button class="rd-hub" id="rdHub" aria-label="Girar a roleta">
+            <b>GIRAR</b><small>1x por dia</small>
+          </button>
+        </div>
+        <p class="rd-foot" id="rdFoot"></p>
+      </div>
+
+      <div id="rdStateWin" style="display:none">
+        <div class="rd-win">
+          <div class="k">🎉 GANHOU</div>
+          <div class="n"><span id="rdPct">0</span>%</div>
+          <div class="d">DE DESCONTO</div>
+          <div class="t">Brinde liberado no seu material de hoje. Aproveite antes que expire.</div>
+        </div>
+        <div class="rd-body">
+          <div class="rd-prod">
+            <span class="ic" aria-hidden="true">📘</span>
+            <div><b id="rdProdName"></b><span id="rdProdDesc"></span></div>
+          </div>
+          <ul class="rd-items" id="rdItems"></ul>
+          <div class="rd-price"><s id="rdOld" hidden></s><b id="rdNew"></b></div>
+          <div class="rd-reserve-wrap"><span class="rd-reserve" id="rdReserve"></span></div>
+          <a class="rd-cta" id="rdCta" href="#">🎁 Quero o meu brinde</a>
+          <div class="rd-social" id="rdSocial" style="display:none">
+            <div class="rd-avs" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span id="rdSocialTxt"></span>
+          </div>
+          <p class="rd-footer">Pagamento único · Acesso imediato no WhatsApp e e-mail</p>
+          <button class="rd-dismiss" id="rdDismiss">Agora não, obrigada</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -764,6 +938,256 @@ document.getElementById("avatarBtn").addEventListener("click", () => {
 window.addEventListener("hashchange", render);
 if (!location.hash) location.hash = "#/home";
 render();
+</script>
+
+<!-- ================= SCRIPT DA ROLETA ================= -->
+<script>
+(function(){
+  const CONFIG = {
+    atrasoGatilhoSeg: 4,
+    premios: [
+      { desconto:81, peso:40 }, { desconto:82, peso:20 }, { desconto:84, peso:15 },
+      { desconto:86, peso:10 }, { desconto:88, peso:7  }, { desconto:89, peso:5  },
+      { desconto:90, peso:2  }, { desconto:92, peso:1  }
+    ],
+    minutosReserva: 20,
+    moeda: "€",
+    precoBase: 49.90,
+    precoOriginal: "89,90",
+    mostrarPrecoOriginal: false,
+    produto: {
+      nome: "Pack Frases em 4 Semanas",
+      descricao: "O plano completo para passar da palavra solta às primeiras frases.",
+      itens: ["4 aulas gravadas (1h no total)", "Fichas de treino por idade", "Quadro de progresso para imprimir"]
+    },
+    linkCheckout: "https://pay.hotmart.com/SEU-PRODUTO",
+    linksPorDesconto: {},
+    precosPorDesconto: {},
+    contadorReal: null,
+    textos: {
+      teaserBadge: "🎁 1 BRINDE POR DIA",
+      teaserTitulo: "Roleta do brinde",
+      teaserSub: "Gire e leve a oferta de hoje",
+      teaserBtn: "⚡ Girar agora",
+      badge: "🔒 SÓ HOJE",
+      titulo: "Gire a roleta e <em>leve um brinde</em>",
+      sub: "Todo prémio é um desconto de até {max}% num material extra. 1 giro por dia.",
+      rodape: "O seu brinde fica reservado por {min} min depois do giro",
+      cta: "🎁 Quero o meu brinde por {moeda} {preco}",
+      expirado: "Este brinde expirou",
+      reservado: "Brinde reservado por {tempo}",
+      social: "{n} pessoas já giraram hoje",
+      dismiss: "Agora não, obrigada"
+    }
+  };
+
+  const $ = id => document.getElementById(id);
+  const maxOff = Math.max(...CONFIG.premios.map(p => p.desconto));
+  const money = n => Number(n).toFixed(2).replace(".", ",");
+  const hoje = () => new Date().toISOString().slice(0,10);
+  const KEY = "rd_app_roleta";
+
+  const store = {
+    ler(){ try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){ return null; } },
+    gravar(v){ localStorage.setItem(KEY, JSON.stringify(v)); },
+    limpar(){ localStorage.removeItem(KEY); }
+  };
+
+  function precoFinal(d){
+    const map = CONFIG.precosPorDesconto || {};
+    if (map[d] != null) return Number(map[d]);
+    return Math.round(CONFIG.precoBase * (1 - d/100) * 100) / 100;
+  }
+  function linkFinal(d){
+    if (CONFIG.linksPorDesconto && CONFIG.linksPorDesconto[d]) return CONFIG.linksPorDesconto[d];
+    const sep = CONFIG.linkCheckout.includes("?") ? "&" : "?";
+    return CONFIG.linkCheckout + sep + "cupom=BRINDE" + d;
+  }
+  function sortear(){
+    const total = CONFIG.premios.reduce((a,p) => a + p.peso, 0);
+    let r = Math.random() * total;
+    for (const p of CONFIG.premios){ r -= p.peso; if (r <= 0) return p.desconto; }
+    return CONFIG.premios[CONFIG.premios.length-1].desconto;
+  }
+
+  const T = CONFIG.textos;
+  $("rdTeaserTitle").textContent = T.teaserTitulo;
+  $("rdTeaserSub").textContent = T.teaserSub;
+  $("rdTeaserBtn").textContent = T.teaserBtn;
+  document.querySelector(".rd-teaser .rd-badge").textContent = T.teaserBadge;
+  $("rdTitle").innerHTML = T.titulo;
+  $("rdSub").textContent = T.sub.replace("{max}", maxOff);
+  $("rdFoot").textContent = T.rodape.replace("{min}", CONFIG.minutosReserva);
+  $("rdDismiss").textContent = T.dismiss;
+  $("rdProdName").textContent = CONFIG.produto.nome;
+  $("rdProdDesc").textContent = CONFIG.produto.descricao;
+  $("rdItems").innerHTML = CONFIG.produto.itens.map(i => `<li>${i}</li>`).join("");
+  $("rdOld").hidden = !CONFIG.mostrarPrecoOriginal || !CONFIG.precoOriginal;
+  $("rdOld").textContent = CONFIG.precoOriginal;
+
+  /* roda */
+  const N = CONFIG.premios.length, STEP = 360 / N, CX = 170, CY = 170, R = 152;
+  (function(){
+    let out = "";
+    for (let i = 0; i < N; i++){
+      const a0 = (i*STEP - 90) * Math.PI/180, a1 = ((i+1)*STEP - 90) * Math.PI/180;
+      const x0 = CX + R*Math.cos(a0), y0 = CY + R*Math.sin(a0);
+      const x1 = CX + R*Math.cos(a1), y1 = CY + R*Math.sin(a1);
+      out += `<path d="M${CX} ${CY} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)} Z" fill="${i%2?"#7C3AED":"#EC4899"}" stroke="#fff" stroke-width="3"/>`;
+      const mid = (i*STEP + STEP/2 - 90) * Math.PI/180;
+      const tx = CX + R*0.63*Math.cos(mid), ty = CY + R*0.63*Math.sin(mid), rot = i*STEP + STEP/2;
+      out += `<text x="${tx.toFixed(1)}" y="${(ty-6).toFixed(1)}" fill="#fff" font-size="17" font-weight="800" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot} ${tx.toFixed(1)} ${ty.toFixed(1)})">${CONFIG.premios[i].desconto}%</text>`;
+      out += `<text x="${tx.toFixed(1)}" y="${(ty+11).toFixed(1)}" fill="#fff" fill-opacity=".9" font-size="8" font-weight="800" letter-spacing="1.5" font-family="Plus Jakarta Sans,sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${rot} ${tx.toFixed(1)} ${ty.toFixed(1)})">OFF</text>`;
+    }
+    out += `<circle cx="${CX}" cy="${CY}" r="${R}" fill="none" stroke="#fff" stroke-width="9"/>`;
+    $("rdWheel").innerHTML = out;
+  })();
+
+  const overlay = $("rdOverlay"), teaser = $("rdTeaser");
+  let rotate = 0, girando = false, reservaTimer = null;
+
+  function abrir(){
+    const s = store.ler();
+    if (s && s.dia === hoje()) return resultado(s.desconto, s.ts, true);
+    $("rdStateWheel").style.display = "";
+    $("rdStateWin").style.display = "none";
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+    $("rdClose").focus();
+  }
+  function fechar(){
+    overlay.classList.remove("is-open");
+    document.body.style.overflow = "";
+  }
+  function resultado(d, ts, jaGirou){
+    $("rdStateWheel").style.display = "none";
+    $("rdStateWin").style.display = "";
+    overlay.classList.add("is-open");
+    document.body.style.overflow = "hidden";
+
+    const preco = precoFinal(d);
+    $("rdPct").textContent = d;
+    $("rdNew").textContent = CONFIG.moeda + " " + money(preco);
+    $("rdOld").textContent = CONFIG.precoOriginal;
+
+    const cta = $("rdCta");
+    cta.textContent = T.cta.replace("{moeda}", CONFIG.moeda).replace("{preco}", money(preco));
+    cta.href = linkFinal(d);
+
+    if (CONFIG.contadorReal){
+      $("rdSocialTxt").textContent = T.social.replace("{n}", CONFIG.contadorReal);
+      $("rdSocial").style.display = "flex";
+    }
+    reserva(ts);
+    if (!jaGirou) confete();
+    $("rdClose").focus();
+  }
+  function reserva(ts){
+    clearInterval(reservaTimer);
+    const fim = ts + CONFIG.minutosReserva * 60000;
+    const el = $("rdReserve"), cta = $("rdCta");
+    (function tick(){
+      const resta = fim - Date.now();
+      if (resta <= 0){
+        el.textContent = "Brinde expirado";
+        el.style.background = "#F1F5F9"; el.style.borderColor = "#E2E8F0"; el.style.color = "#94A3B8";
+        cta.textContent = T.expirado;
+        cta.setAttribute("aria-disabled","true");
+        cta.removeAttribute("href");
+        clearInterval(reservaTimer);
+        return;
+      }
+      const s = Math.floor(resta/1000);
+      el.textContent = T.reservado.replace("{tempo}", String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"));
+    })();
+    reservaTimer = setInterval(() => {
+      const resta = fim - Date.now();
+      if (resta <= 0){
+        const el2 = $("rdReserve"), cta2 = $("rdCta");
+        el2.textContent = "Brinde expirado";
+        el2.style.background = "#F1F5F9"; el2.style.borderColor = "#E2E8F0"; el2.style.color = "#94A3B8";
+        cta2.textContent = T.expirado; cta2.setAttribute("aria-disabled","true"); cta2.removeAttribute("href");
+        clearInterval(reservaTimer);
+        return;
+      }
+      const s = Math.floor(resta/1000);
+      $("rdReserve").textContent = T.reservado.replace("{tempo}", String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0"));
+    }, 1000);
+  }
+
+  function girar(){
+    if (girando) return;
+    girando = true;
+    $("rdHub").classList.add("is-spinning");
+    const d = sortear();
+    const idx = CONFIG.premios.findIndex(p => p.desconto === d);
+    const jitter = (Math.random()*(STEP*0.5)) - (STEP*0.25);
+    const alvo = -(idx*STEP + STEP/2) + jitter;
+    const delta = ((alvo - rotate) % 360 + 360) % 360 + 360*5;
+    rotate += delta;
+    const w = $("rdWheel");
+    w.style.transition = "transform 4s cubic-bezier(.15,.72,.06,1)";
+    w.style.transform = "rotate(" + rotate + "deg)";
+    setTimeout(() => {
+      girando = false;
+      $("rdHub").classList.remove("is-spinning");
+      const ts = Date.now();
+      store.gravar({ dia: hoje(), desconto: d, ts });
+      resultado(d, ts, false);
+    }, 4050);
+  }
+
+  function confete(){
+    const c = document.createElement("canvas");
+    c.className = "rd-confetti";
+    c.width = innerWidth; c.height = innerHeight;
+    document.body.appendChild(c);
+    const ctx = c.getContext("2d");
+    const cores = ["#EC4899","#DB2777","#7C3AED","#A78BFA","#F472B6","#FBBF24"];
+    const parts = Array.from({length: 80}, () => ({
+      x: innerWidth/2 + (Math.random()-.5)*140, y: innerHeight*0.45 + (Math.random()-.5)*80,
+      vx: (Math.random()-.5)*9, vy: -Math.random()*11 - 3,
+      r: Math.random()*4 + 2, cor: cores[Math.floor(Math.random()*cores.length)], a: Math.random()*Math.PI
+    }));
+    let t0 = performance.now();
+    const inicio = t0;
+    (function loop(now){
+      const dt = Math.min(32, now - t0); t0 = now;
+      ctx.clearRect(0,0,c.width,c.height);
+      parts.forEach(p => {
+        p.vy += 0.32*dt/16; p.x += p.vx*dt/16; p.y += p.vy*dt/16; p.a += 0.14;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.a);
+        ctx.fillStyle = p.cor; ctx.fillRect(-p.r,-p.r/2,p.r*2,p.r); ctx.restore();
+      });
+      if (now - inicio < 1700) requestAnimationFrame(loop);
+      else { c.style.transition = "opacity .4s"; c.style.opacity = 0; setTimeout(()=>c.remove(), 450); }
+    })(t0);
+  }
+
+  /* mostrar o cartão depois de X segundos (no app não depende de scroll) */
+  if (!sessionStorage.getItem("rd_app_hidden")){
+    setTimeout(() => teaser.classList.add("is-in"), CONFIG.atrasoGatilhoSeg * 1000);
+  }
+
+  $("rdTeaserBtn").onclick = abrir;
+  $("rdTeaserX").onclick = e => {
+    e.stopPropagation();
+    teaser.classList.remove("is-in");
+    sessionStorage.setItem("rd_app_hidden", "1");
+  };
+  $("rdClose").onclick = fechar;
+  $("rdDismiss").onclick = fechar;
+  $("rdHub").onclick = girar;
+  overlay.addEventListener("click", e => { if (e.target === overlay) fechar(); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && overlay.classList.contains("is-open")) fechar();
+  });
+
+  window.RoletaBrinde = {
+    abrir,
+    reset(){ store.ler() && store.limpar(); sessionStorage.removeItem("rd_app_hidden"); location.reload(); }
+  };
+})();
 </script>
 </body>
 </html>
